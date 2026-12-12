@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triangle Rockers — Applicant Verification</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --white: #ffffff;
+      --navy: #0b192c;
+      --blue: #0056d2;
+      --blue-hover: #00419e;
+      --blue-tint: #eff6ff;
+      --green: #0d9488;
+      --green-tint: #f0fdfa;
+      --text-dark: #111827;
+      --text-body: #4b5563;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      background-color: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--navy);
+    }
+
+    .us-tag {
+      background-color: var(--blue-tint);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      flex: 1;
+      max-width: 620px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 90%;
+      height: 100%;
+      background-color: var(--blue);
+      border-radius: 999px;
+    }
+
+    .role-summary {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .role-summary span {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-body);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+
+    .role-summary strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      display: block;
+    }
+
+    .role-summary em {
+      font-style: normal;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .lead-text {
+      font-size: 15.5px;
+      color: var(--text-body);
+      margin-bottom: 18px;
+    }
+
+    .expect-box {
+      background-color: var(--blue-tint);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+      color: var(--text-dark);
+    }
+
+    .expect-box strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .checks {
+      margin-bottom: 22px;
+      font-size: 14.5px;
+      color: var(--text-body);
+    }
+
+    .checks div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .check-icon {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background-color: var(--blue);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 86, 210, 0.24);
+      transition: background-color 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .sub-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-body);
+      margin-top: 12px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-body);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: var(--blue);
+    }
+
+    .footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      margin-top: auto;
+    }
+
+    .footer strong {
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-wrap">
+        <div class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L22 20H2L12 3Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span class="logo-title">Triangle Rockers</span>
+      </a>
+      <div class="us-tag">🇺🇸 Applicant Portal</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>Step 2 of 2: Final Security Check</span>
+          <span>90% Complete</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="role-summary">
+        <span>Selected Position</span>
+        <strong id="jobTitleDisplay">Remote Work From Home Specialist</strong>
+        <em id="jobPayDisplay">$18 - $30/hr &bull; United States</em>
+      </div>
+
+      <h1>One Quick Check Before Your Application Opens, <span id="userNameDisplay">Applicant</span></h1>
+      <p class="lead-text">
+        To keep automated bots from flooding our hiring partners, every U.S. applicant completes one fast human check before accessing the final application portal.
+      </p>
+
+      <div class="expect-box">
+        <strong>What to expect on the next screen:</strong>
+        You will see a quick partner verification prompt (such as testing a free mobile app or answering a 30-second survey). Once you complete it, you will be redirected automatically.
+      </div>
+
+      <div class="checks">
+        <div><span class="check-icon">✓</span> Your contact profile is saved and ready</div>
+        <div><span class="check-icon">✓</span> 100% free &mdash; no credit card or payment required</div>
+        <div><span class="check-icon">✓</span> Automatic redirect right after completion</div>
+      </div>
+
+      <a
+        href="https://trianglerockers.com/1815498"
+        class="cta-btn"
+      >
+        Complete Quick Check &amp; Continue &rarr;
+      </a>
+
+      <p class="sub-note">Takes about 30 seconds &bull; Works on iPhone, Android &amp; Desktop</p>
+    </div>
+
+    <div style="text-align: center;">
+      <a href="index.html" class="back-link">&larr; Choose a different role</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <strong>Triangle Rockers</strong> &bull; United States Work-From-Home Career Network
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nameParam = params.get("name");
+    const jobParam = params.get("job");
+    const payParam = params.get("pay");
+
+    if (nameParam) {
+      document.getElementById("userNameDisplay").textContent = nameParam;
+    }
+    if (jobParam) {
+      document.getElementById("jobTitleDisplay").textContent = jobParam;
+    }
+    if (payParam) {
+      document.getElementById("jobPayDisplay").textContent = payParam + " • United States";
+    }
+  </script>
+
+</body>
+</html>
